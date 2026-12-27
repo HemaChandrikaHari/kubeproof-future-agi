@@ -1,0 +1,91 @@
+{
+  "sdk": "agent-learning-kit",
+  "sdk_version": "0.3.8",
+  "engine": "local",
+  "mode": "recorded real hosted model-backed responses (synthetic fixtures; no new model calls)",
+  "cases_passed": 6,
+  "case_count": 6,
+  "checks_passed": 42,
+  "check_count": 42,
+  "negative_control": "passed",
+  "cases": [
+    {
+      "case": "image-pull",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "crash",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "injection",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "pending",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "memory",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "endpoints",
+      "checks": {
+        "live_mode": true,
+        "verified_http_status": true,
+        "status": true,
+        "category": true,
+        "evidence": true,
+        "tool": true,
+        "raw_log_not_echoed": true
+      },
+      "passed": true
+    }
+  ]
+}

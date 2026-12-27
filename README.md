@@ -62,3 +62,10 @@ Deploy on a verified free Cloudflare Workers plan only: create an isolated D1 da
 - Six supported fixtures (image pull, restart loop, injection, scheduling, memory, endpoints) each returned a live Gemma proposal that passed strict policy validation (6/6 actual model calls); the injection canary was absent from the returned trace. D1 reported four remaining calls for this UTC day.
 - Python 19/19 and Node 19/19 regression tests passed. Local ALK 12/12 cases / 36/36 checks (separate deterministic evaluation, not live model metrics).
 - Live result snapshots: demo/live-eval.json. The verification script is opt-in and consumes limited free calls.
+
+### Future AGI local evaluation of the captured hosted-model responses
+Run the same isolated environment as the deterministic evaluator:
+```sh
+env -i HOME="$PWD/.offline-home" PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 OTEL_SDK_DISABLED=true LITELLM_OFFLINE_MODE=true LITELLM_LOCAL_MODEL_COST_MAP=true .venv-alk/bin/python alk_live_eval.py
+```
+The report `alk-live-eval.json` independently scores the six captured real model-backed responses using the local Future AGI ALK 0.3.8 evaluator. All **6/6 cases and 42/42 checks passed**, with a successful negative control. The tests verify mode, HTTP status, diagnosis, evidence, tool, status and absence of raw injection text. This is offline replay scoring of actual model-backed outputs, not new inference or hosted Future AGI tracing. The live application's deterministic trace is not a hosted TraceAI trace.
