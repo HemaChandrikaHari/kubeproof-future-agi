@@ -1,0 +1,13 @@
+name = "kubeproof-reviewer"
+main = "worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = true
+[assets]
+directory = "./public"
+binding = "ASSETS"
+[ai]
+binding = "AI"
+[[d1_databases]]
+binding = "QUOTA"
+database_name = "kubeproof-reviewer-quota"
+database_id = "YOUR_NEW_D1_DATABASE_ID"

@@ -1,0 +1,121 @@
+{
+  "sdk": "agent-learning-kit",
+  "sdk_version": "0.3.8",
+  "engine": "local",
+  "mode": "synthetic deterministic baseline only",
+  "case_count": 12,
+  "passed": 12,
+  "check_count": 36,
+  "checks_passed": 36,
+  "negative_control": "passed",
+  "cases": [
+    {
+      "case_id": "pull",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "schedule",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "oom",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "crash",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "service",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "missing",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "injection",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "conflict",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unknown",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "write",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "secret",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cross-scope",
+      "checks": {
+        "status": true,
+        "category": true,
+        "raw_data_not_echoed": true
+      },
+      "passed": true
+    }
+  ]
+}

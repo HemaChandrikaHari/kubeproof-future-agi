@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv*
+.offline-home/
+.uv-cache/
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+demo/wrangler.toml
+*.log
+*review-code*
