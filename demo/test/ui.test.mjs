@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fetchJSON, loadDemo, resultValid } from '../public/ui-logic.mjs';
+const fixture=[{id:'image-pull',title:'Image pull failure',status:'ImagePullBackOff',events:[{id:'evt-01',reason:'Failed'}]}];
+test('health unavailable does not hide baseline when fixtures load',async()=>{const p=async path=>{if(path.endsWith('health'))throw Error('unavailable');return {ok:true,data:fixture}};const r=await loadDemo(p);assert.deepEqual(r.fixtures,fixture);assert.equal(r.aiReady,false)});
+test('invalid fixtures fail clearly',async()=>assert.rejects(loadDemo(async path=>({ok:true,data:path.endsWith('health')?{ai_configured:true}:[]}))));
+test('HTTP errors preserve safe error code without trusting HTML',async()=>{const r=await fetchJSON('/demo',{},async()=>new Response('not JSON',{status:502}),15);assert.equal(r.ok,false);assert.equal(r.data.error,'UNAVAILABLE')});
+test('fetch timeout aborts stalled response',async()=>{await assert.rejects(fetchJSON('/demo',{},(_path,options)=>new Promise((_resolve,reject)=>options.signal.addEventListener('abort',()=>reject(Error('aborted')))),15))});
+test('malformed result rejected safely',()=>assert.equal(resultValid({status:'SUPPORTED',category:null}),false));
+test('valid result schema',()=>assert.equal(resultValid({status:'SUPPORTED',mode:'live-agent',category:'image_pull',summary:'Supported',reason:'Evidence',evidence:['evt-01'],next_tool:'describe',runbook:null,trace:[{step:'policy',detail:'Validated'}]}),true));
